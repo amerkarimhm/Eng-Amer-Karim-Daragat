@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>درجات — حاسبة المعدل والدرجات · Eng Amer Karim · AK125</title>
+<meta name="description" content="درجات: حاسبة درجات ومعدل من Eng Amer Karim (AK125). ضيف موادك بدرجاتها وأوزانها، واعرف المتوسط العادي والمرجّح والنسبة المئوية وحالة كل مادة، والدرجة اللي ناقصة للهدف.">
+<meta name="author" content="Eng Amer Karim">
+<meta name="theme-color" content="#f0fbf6">
+<meta property="og:title" content="درجات — حاسبة المعدل والدرجات · Eng Amer Karim · AK125">
+<meta property="og:description" content="موادك ودرجاتها وأوزانها، والمعدل بيطلع لوحده.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f2e26'/%3E%3Ctext x='50' y='70' font-size='46' text-anchor='middle' fill='%235eead4' font-family='monospace'%3E%25%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Eng Amer Karim",
+  "identifier": "AK125",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "jobTitle": "Engineer",
+  "sameAs": [
+    "https://github.com/amerkarimhm",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181",
+    "https://cv-amer.vercel.app/"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "درجات — حاسبة المعدل والدرجات",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ar",
+  "author": { "@type": "Person", "name": "Eng Amer Karim", "identifier": "AK125" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EGP" }
+}
+</script>
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#f0fbf6; --card:#ffffff; --ink:#0f2e26; --ink2:#17453a;
+  --muted:#5d7a72; --line:#d6efe6; --teal:#0d9488; --teal2:#14b8a6;
+  --amber:#f59e0b; --rose:#e11d48; --green:#059669;
+  --mono:"Consolas","SF Mono",ui-monospace,monospace;
+  --r:16px;
+}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 520px at 88% -10%,#dff7ee 0%,var(--bg) 62%) fixed;color:var(--ink);
+  line-height:1.75;-webkit-font-smoothing:antialiased;
+  font-family:"Segoe UI",Tahoma,system-ui,-apple-system,"Noto Kufi Arabic",sans-serif}
+h1,h2,h3{margin:0 0 .5em;line-height:1.26;font-weight:800;letter-spacing:-.4px}
+p{margin:0 0 1em}
+a{color:var(--teal);text-decoration:none;border-bottom:2px solid rgba(13,148,136,.25)}
+a:hover{color:var(--amber);border-bottom-color:var(--amber)}
+.wrapdg{width:min(1060px,92vw);margin-inline:auto}
+.skip{position:absolute;inset-inline-start:-999px;top:8px;background:var(--teal);color:#fff;padding:8px 14px;border-radius:10px;z-index:99}
+.skip:focus{inset-inline-start:12px}
+
+/* header */
+header.site{position:sticky;top:0;z-index:40;background:rgba(240,251,246,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:wrap;padding:8px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:15.5px;color:var(--ink);border:0;white-space:nowrap}
+.brand .mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--teal),#0f766e);color:#fff;font-family:var(--mono);font-size:17px;box-shadow:0 6px 16px rgba(13,148,136,.3)}
+.brand small{display:block;font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.3px}
+nav.mainnav{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
+nav.mainnav a{font-size:13.5px;color:var(--muted);padding:7px 11px;border-radius:9px;border:0;font-weight:700}
+nav.mainnav a:hover{background:#e2f6ee;color:var(--ink)}
+.sndbtn{background:#fff;border:1px solid var(--line);color:var(--ink2);font:inherit;font-size:12.5px;font-weight:800;
+  padding:7px 12px;border-radius:10px;cursor:pointer}
+.sndbtn[aria-pressed="true"]{background:#e6f8f1;border-color:#a7e6d4;color:var(--teal)}
+
+/* hero */
+.hero{padding:44px 0 18px;display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:center}
+.hero h1{font-size:clamp(30px,4.6vw,48px)}
+.hero h1 span{color:var(--teal)}
+.hero .lead{font-size:clamp(15px,1.7vw,17.5px);color:var(--muted);max-width:50ch;margin-bottom:18px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:900;font-size:14.5px;padding:12px 20px;
+  border-radius:12px;border:1px solid transparent;cursor:pointer;background:var(--teal);color:#fff;
+  box-shadow:0 10px 24px rgba(13,148,136,.24)}
+.btn:hover{background:#0b8276;transform:translateY(-1px)}
+.btn.ghost{background:#fff;color:var(--ink2);border-color:var(--line);box-shadow:none}
+.btn.ghost:hover{background:#eefaf5;color:var(--teal)}
+.btn.sm{padding:8px 14px;font-size:13px;border-radius:10px;box-shadow:none}
+
+/* scene */
+.scene{position:relative;background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px 16px 10px;
+  box-shadow:0 22px 50px -28px rgba(15,46,38,.45);overflow:hidden}
+.scene:before{content:"";position:absolute;inset:0;background:radial-gradient(340px 180px at 50% 120%,rgba(20,184,166,.16),transparent 70%)}
+.scene svg{display:block;width:100%;height:auto;position:relative}
+.scene .cap{position:relative;text-align:center;font-size:12px;font-weight:800;color:var(--muted);margin-top:4px}
+.dr-bar{transform-origin:bottom;animation:barGrow 2.6s ease-in-out infinite alternate}
+.dr-bar:nth-child(2){animation-delay:.25s}
+.dr-bar:nth-child(3){animation-delay:.5s}
+.dr-bar:nth-child(4){animation-delay:.75s}
+.dr-bar:nth-child(5){animation-delay:1s}
+@keyframes barGrow{from{transform:scaleY(.55)}to{transform:scaleY(1)}}
+.dr-dot{animation:drFloat 3.2s ease-in-out infinite alternate}
+@keyframes drFloat{from{transform:translateY(0)}to{transform:translateY(-9px)}}
+.dr-arc{stroke-dasharray:4 6;animation:drDash 9s linear infinite}
+@keyframes drDash{to{stroke-dashoffset:-200}}
+
+/* sections */
+section{padding:30px 0}
+.sec-head{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sec-head h2{font-size:clamp(21px,2.6vw,28px);margin:0}
+.sec-head p{color:var(--muted);margin:0;font-size:14.5px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;
+  box-shadow:0 18px 44px -34px rgba(15,46,38,.5)}
+
+/* rows */
+.dr-rows{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.dr-row{display:grid;grid-template-columns:1.6fr .8fr .8fr .7fr 40px;gap:8px;align-items:center;
+  background:#f7fdfa;border:1px solid var(--line);border-radius:12px;padding:8px}
+.dr-row input{width:100%;font:inherit;font-size:14px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;
+  background:#fff;color:var(--ink);font-weight:700}
+.dr-row input:focus{outline:2px solid rgba(13,148,136,.35);border-color:var(--teal2)}
+.dr-row input.num{font-family:var(--mono);text-align:center}
+.dr-row .del{width:34px;height:34px;border-radius:9px;border:1px solid #f6d5dd;background:#fff5f7;color:var(--rose);
+  font-size:16px;font-weight:900;cursor:pointer;line-height:1}
+.dr-row .del:hover{background:#ffe4ea}
+.dr-head{display:grid;grid-template-columns:1.6fr .8fr .8fr .7fr 40px;gap:8px;font-size:11.5px;font-weight:900;
+  color:var(--muted);padding:0 10px 4px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fld{display:flex;flex-direction:column;gap:5px}
+.fld label{font-size:11.5px;color:var(--muted);font-weight:900}
+.fld input{font:inherit;font-family:var(--mono);font-size:15px;font-weight:800;padding:9px 12px;width:110px;
+  border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);text-align:center}
+.fld input:focus{outline:2px solid rgba(13,148,136,.35);border-color:var(--teal2)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.stat{background:#f7fdfa;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat .k{font-size:11.5px;font-weight:900;color:var(--muted);margin-bottom:2px}
+.stat .v{font-family:var(--mono);font-size:26px;font-weight:900;color:var(--ink);line-height:1.2}
+.stat .v small{font-size:13px;color:var(--muted);font-weight:800}
+.stat.hi{background:linear-gradient(135deg,#e8fbf3,#f4fffb);border-color:#b9ecd9}
+.stat.hi .v{color:var(--teal)}
+.stat .n{font-size:11.5px;color:var(--muted);font-weight:700}
+
+/* grade scale + table */
+.tbl{width:100%;border-collapse:collapse;margin-top:14px;font-size:13.5px}
+.tbl th,.tbl td{padding:9px 10px;text-align:start;border-bottom:1px solid var(--line)}
+.tbl th{font-size:11.5px;color:var(--muted);font-weight:900;background:#f7fdfa}
+.tbl td.n{font-family:var(--mono);font-weight:800}
+.badge{display:inline-block;font-size:11px;font-weight:900;padding:3px 9px;border-radius:999px}
+.badge.ok{background:#e6f9f0;color:var(--green)}
+.badge.bad{background:#ffe9ee;color:var(--rose)}
+.badge.mid{background:#fff5e3;color:#b45309}
+
+/* target */
+.tgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:end}
+.out{margin-top:14px;background:#f7fdfa;border:1px dashed #b9ecd9;border-radius:14px;padding:14px 16px;font-size:15px;font-weight:700;color:var(--ink2)}
+.out b{font-family:var(--mono);font-size:19px;color:var(--teal)}
+.out.warn{border-color:#f8d7a8;background:#fffaf1}
+.out.warn b{color:var(--amber)}
+.out.bad{border-color:#f6c9d4;background:#fff5f7}
+.out.bad b{color:var(--rose)}
+
+/* rules / about */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card2{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.card2 h3{font-size:16px;margin-bottom:6px}
+.card2 p,.card2 li{font-size:13.8px;color:var(--muted)}
+.card2 ul{margin:0;padding-inline-start:20px}
+.note{font-size:12.5px;color:var(--muted);margin-top:10px}
+
+/* footer */
+footer.site{border-top:1px solid var(--line);margin-top:26px;padding:22px 0 30px;background:rgba(255,255,255,.6)}
+footer.site .frow{display:flex;gap:14px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+footer.site .fbrand{font-weight:900;font-size:14.5px;color:var(--ink)}
+footer.site .fmeta{font-size:12.5px;color:var(--muted)}
+footer.site nav{display:flex;gap:12px;flex-wrap:wrap}
+footer.site nav a{font-size:13px;font-weight:800;border:0;color:var(--muted)}
+footer.site nav a:hover{color:var(--teal)}
+.ak{font-family:var(--mono);font-weight:900;color:var(--teal);letter-spacing:.5px}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;padding-top:26px}
+  .scene{order:-1}
+  .stats{grid-template-columns:1fr 1fr}
+  .grid2{grid-template-columns:1fr}
+  .tgrid{grid-template-columns:1fr}
+  .dr-head{display:none}
+  .dr-row{grid-template-columns:1fr 1fr;grid-template-areas:"name name" "score max" "weight del";gap:6px}
+  .dr-row input[name="name"]{grid-area:name}
+  .dr-row .del{grid-area:del;justify-self:end}
+  nav.mainnav a{padding:6px 8px;font-size:12.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .dr-bar,.dr-dot,.dr-arc{animation:none}
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#calc">تخطَّ إلى الحاسبة</a>
+
+<header class="site">
+  <div class="wrapdg topbar">
+    <a class="brand" href="#top">
+      <span class="mark">%</span>
+      <span>Eng Amer Karim<span><small>AK125 · درجات</small></span></span>
+    </a>
+    <nav class="mainnav">
+      <a href="#calc">الحاسبة</a>
+      <a href="#target">الهدف</a>
+      <a href="#scale">التقديرات</a>
+      <a href="#about">عن المشروع</a>
+    </nav>
+    <button class="sndbtn" id="sndBtn" aria-pressed="false" title="تشغيل أو كتم الصوت">🔇 الصوت</button>
+  </div>
+</header>
+
+<main>
+<section class="hero wrapdg" aria-labelledby="heroh">
+  <div>
+    <h1 id="heroh">درجاتك <span>والحساب</span> علينا</h1>
+    <p class="lead">اكتب موادك ودرجاتها وأوزانها، والصفحة تحسب المتوسط العادي والمرجّح والنسبة المئوية وحالة كل مادة، وتقولك الدرجة اللي ناقصة توصل بيها للهدف اللي انت عايزه.</p>
+    <div class="cta">
+      <a class="btn" href="#calc">ابدأ بالحاسبة</a>
+      <button class="btn ghost" id="demoBtn" type="button">حمّل مثال جاهز</button>
+    </div>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 300 210" role="presentation">
+      <line x1="24" y1="180" x2="276" y2="180" stroke="#cfe9df" stroke-width="2"/>
+      <path class="dr-arc" d="M30 120 C 90 40, 210 40, 270 120" fill="none" stroke="#a7e6d4" stroke-width="2"/>
+      <g>
+        <rect class="dr-bar" x="40" y="120" width="26" height="60" rx="6" fill="#14b8a6" opacity=".85"/>
+        <rect class="dr-bar" x="82" y="96" width="26" height="84" rx="6" fill="#0d9488" opacity=".9"/>
+        <rect class="dr-bar" x="124" y="70" width="26" height="110" rx="6" fill="#0f766e"/>
+        <rect class="dr-bar" x="166" y="88" width="26" height="92" rx="6" fill="#f59e0b" opacity=".85"/>
+        <rect class="dr-bar" x="208" y="52" width="26" height="128" rx="6" fill="#14b8a6"/>
+      </g>
+      <circle class="dr-dot" cx="237" cy="40" r="11" fill="#0f2e26"/>
+      <text x="237" y="45" font-size="11" text-anchor="middle" fill="#5eead4" font-family="monospace">A</text>
+      <text x="53" y="112" font-size="10" text-anchor="middle" fill="#5d7a72" font-family="monospace">60</text>
+      <text x="221" y="44" font-size="10" text-anchor="middle" fill="#5d7a72" font-family="monospace">95</text>
+    </svg>
+    <div class="cap">كل مادة عمود، والمعدل هو اللي فوق</div>
+  </div>
+</section>
+
+<section id="calc" class="wrapdg" aria-labelledby="calch">
+  <div class="sec-head">
+    <h2 id="calch">الحاسبة</h2>
+    <p>الدرجة والدرجة العظمى والوزن. الوزن افتراضيًا 1، وغيّره لو المادة بساعات أو بمعامل.</p>
+  </div>
+  <div class="panel">
+    <div class="dr-head" aria-hidden="true">
+      <span>المادة</span><span>الدرجة</span><span>من</span><span>الوزن</span><span></span>
+    </div>
+    <div class="dr-rows" id="rows"></div>
+    <div class="tools">
+      <button class="btn sm" id="addBtn" type="button">+ ضيف مادة</button>
+      <button class="btn sm ghost" id="clearBtn" type="button">فضّي الكل</button>
+      <div class="fld" style="margin-inline-start:auto">
+        <label for="passMark">درجة النجاح %</label>
+        <input id="passMark" type="number" value="50" min="0" max="100" step="1">
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat hi">
+        <div class="k">المتوسط المرجّح</div>
+        <div class="v" id="stWeighted">0.00<small>%</small></div>
+        <div class="n" id="stWeightedNote">بالأوزان</div>
+      </div>
+      <div class="stat">
+        <div class="k">المتوسط العادي</div>
+        <div class="v" id="stAvg">0.00<small>%</small></div>
+        <div class="n">كل مادة بوزن واحد</div>
+      </div>
+      <div class="stat">
+        <div class="k">مجموع الدرجات</div>
+        <div class="v" id="stTotal">0<small>/0</small></div>
+        <div class="n" id="stTotalPct">0.00% من الإجمالي</div>
+      </div>
+      <div class="stat">
+        <div class="k">حالة المواد</div>
+        <div class="v" id="stPass">0<small>/0</small></div>
+        <div class="n" id="stFailNote">مفيش مواد لسه</div>
+      </div>
+    </div>
+
+    <table class="tbl" id="detailTbl">
+      <thead>
+        <tr><th>المادة</th><th>الدرجة</th><th>النسبة</th><th>الوزن</th><th>الحالة</th><th>المساهمة في المعدل</th></tr>
+      </thead>
+      <tbody id="detailBody"></tbody>
+    </table>
+    <div class="tools" style="margin-top:12px">
+      <button class="btn sm ghost" id="copyBtn" type="button">انسخ النتيجة</button>
+      <span class="note" id="copyNote"></span>
+    </div>
+  </div>
+</section>
+
+<section id="target" class="wrapdg" aria-labelledby="targeth">
+  <div class="sec-head">
+    <h2 id="targeth">الهدف</h2>
+    <p>حدّد المعدل اللي عايزه، ووزن المادة الجاية، والصفحة تقولك تجيب فيها كام.</p>
+  </div>
+  <div class="panel">
+    <div class="tgrid">
+      <div class="fld"><label for="targetVal">المعدل المطلوب %</label><input id="targetVal" type="number" value="85" min="0" max="100" step="0.5"></div>
+      <div class="fld"><label for="remWeight">وزن المادة الجاية</label><input id="remWeight" type="number" value="1" min="0.1" step="0.5"></div>
+      <div class="fld"><label for="remMax">الدرجة العظمى للمادة</label><input id="remMax" type="number" value="100" min="1" step="1"></div>
+    </div>
+    <div class="out" id="targetOut">لسه مفيش مواد.</div>
+    <p class="note">الحساب بيفترض إن المادة الجاية بوزنها هتتضاف على اللي موجود، وإن مفيش مواد تانية هتتغيّر.</p>
+  </div>
+</section>
+
+<section id="scale" class="wrapdg" aria-labelledby="scaleh">
+  <div class="sec-head">
+    <h2 id="scaleh">التقديرات</h2>
+    <p>تقدير المتوسط المرجّح حسب السلّم المتعارف عليه، ودرجة النجاح اللي انت محدّدها فوق.</p>
+  </div>
+  <div class="panel">
+    <table class="tbl">
+      <thead><tr><th>التقدير</th><th>من</th><th>لحد</th><th>المتوسط بتاعك</th></tr></thead>
+      <tbody id="scaleBody"></tbody>
+    </table>
+    <p class="note">السلّم ده اصطلاحي: ممتاز من 90، جيد جدًا من 80، جيد من 65، مقبول من درجة النجاح، وأقل من كده ضعيف.</p>
+  </div>
+</section>
+
+<section id="about" class="wrapdg" aria-labelledby="abouth">
+  <div class="sec-head">
+    <h2 id="abouth">عن المشروع</h2>
+  </div>
+  <div class="grid2">
+    <div class="card2">
+      <h3>إيه اللي بتحسبه بالظبط</h3>
+      <ul>
+        <li><b>المتوسط العادي</b>: متوسط نسب كل مادة، وكل مادة ليها نفس القيمة.</li>
+        <li><b>المتوسط المرجّح</b>: كل نسبة مضروبة في وزن مادتها، مقسومة على مجموع الأوزان.</li>
+        <li><b>النسبة من الإجمالي</b>: مجموع الدرجات على مجموع الدرجات العظمى، للقراءة السريعة.</li>
+        <li><b>الهدف</b>: الدرجة اللي محتاجها في مادة جاية عشان توصل للمعدل اللي عايزه.</li>
+      </ul>
+    </div>
+    <div class="card2">
+      <h3>حاجات مفيدة تعرفها</h3>
+      <ul>
+        <li>البيانات بتتسجل في المتصفح بتاعك بس، ومفيش أي حاجة بتتبعت لأي مكان.</li>
+        <li>غيّر الدرجة العظمى لأي مادة لو امتحانها من 50 أو من 20 بدل 100.</li>
+        <li>لو الوزن بيساوي صفر أو الدرجة العظمى صفر، المادة بتتجاهل في الحساب بدل ما الأرقام تبوظ.</li>
+        <li>اختصارات: <span class="ak">Enter</span> يضيف مادة، <span class="ak">K</span> ينسخ النتيجة، <span class="ak">M</span> يكتم الصوت.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrapdg frow">
+    <div>
+      <div class="fbrand">Eng Amer Karim · <span class="ak">AK125</span></div>
+      <div class="fmeta">درجات · حاسبة المعدل والدرجات · بتشتغل بالكامل في المتصفح</div>
+    </div>
+    <nav>
+      <a href="#calc">الحاسبة</a>
+      <a href="#target">الهدف</a>
+      <a href="#scale">التقديرات</a>
+      <a href="#about">عن المشروع</a>
+      <a href="#top">فوق</a>
+    </nav>
+  </div>
+</footer>
+<script>
+(function(){
+  "use strict";
+  var KEY = "daragat.v1";
+  var state = {
+    subjects: [
+      { name: "رياضيات", score: 90, max: 100, weight: 2 },
+      { name: "لغة عربية", score: 80, max: 100, weight: 1 },
+      { name: "علوم", score: 100, max: 100, weight: 1 }
+    ],
+    passMark: 50,
+    target: 85,
+    remWeight: 1,
+    remMax: 100,
+    muted: true
+  };
+
+  function r2(x){ return Math.round((x + Number.EPSILON) * 100) / 100; }
+  function num(v, d){ var n = parseFloat(v); return isFinite(n) ? n : d; }
+  function fmt(x){ return (Math.round(x * 100) / 100).toFixed(2); }
+
+  function pct(sub){
+    var max = num(sub.max, 0), score = num(sub.score, 0);
+    if (!(max > 0)) return 0;
+    return score / max * 100;
+  }
+
+  function calc(subjects, passMark){
+    var list = subjects || state.subjects;
+    var pm = (passMark === undefined || passMark === null) ? state.passMark : num(passMark, 50);
+    var rows = [], sumW = 0, sumPct = 0, sumPctW = 0, totalScore = 0, totalMax = 0, passed = 0, counted = 0;
+    for (var i = 0; i < list.length; i++){
+      var s = list[i] || {};
+      var w = num(s.weight, 0), max = num(s.max, 0), score = num(s.score, 0);
+      var p = pct(s);
+      var usable = (max > 0 && w > 0);
+      var isPass = usable ? (p >= pm) : null;
+      if (usable){
+        counted++;
+        sumW += w;
+        sumPct += p;
+        sumPctW += p * w;
+        totalScore += score;
+        totalMax += max;
+        if (isPass) passed++;
+      }
+      rows.push({
+        name: String(s.name == null ? "" : s.name),
+        score: score, max: max, weight: w,
+        pct: r2(p), usable: usable, pass: isPass
+      });
+    }
+    var avg = counted ? sumPct / counted : 0;
+    var weighted = sumW > 0 ? sumPctW / sumW : 0;
+    var totalPct = totalMax > 0 ? totalScore / totalMax * 100 : 0;
+    for (var j = 0; j < rows.length; j++){
+      rows[j].contribution = (rows[j].usable && sumW > 0) ? r2(rows[j].pct * rows[j].weight / sumW) : 0;
+    }
+    return {
+      count: list.length, counted: counted,
+      avg: r2(avg), weighted: r2(weighted),
+      totalScore: r2(totalScore), totalMax: r2(totalMax), totalPct: r2(totalPct),
+      passed: passed, failed: counted - passed, passMark: pm,
+      sumWeight: r2(sumW), sumPctW: r2(sumPctW), rows: rows
+    };
+  }
+
+  function needed(target, remWeight, remMax){
+    var c = calc();
+    var t = num(target, 0), w = num(remWeight, 0), mx = num(remMax, 100);
+    if (!(w > 0)) return { ok: false, reason: "weight", value: 0, score: 0 };
+    var need = (t * (c.sumWeight + w) - c.sumPctW) / w;
+    var score = mx > 0 ? need / 100 * mx : 0;
+    return {
+      ok: true, value: r2(need), score: r2(score), target: t, remWeight: w, remMax: mx,
+      impossible: need > 100.0001, free: need <= 0
+    };
+  }
+
+  function gradeFor(p, passMark){
+    var pm = num(passMark, 50);
+    if (p >= 90) return "ممتاز";
+    if (p >= 80) return "جيد جدًا";
+    if (p >= 65) return "جيد";
+    if (p >= pm) return "مقبول";
+    return "ضعيف";
+  }
+
+  /* ---------- sound ---------- */
+  var actx = null;
+  function beep(freq, dur, type, vol){
+    if (state.muted) return;
+    try{
+      if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+      var o = actx.createOscillator(), g = actx.createGain();
+      o.type = type || "sine";
+      o.frequency.value = freq;
+      g.gain.value = vol == null ? 0.05 : vol;
+      o.connect(g); g.connect(actx.destination);
+      var t0 = actx.currentTime;
+      g.gain.setValueAtTime(g.gain.value, t0);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + (dur || 0.12));
+      o.start(t0); o.stop(t0 + (dur || 0.12));
+    }catch(e){}
+  }
+  var sndBtn = document.getElementById("sndBtn");
+  function paintSound(){
+    sndBtn.setAttribute("aria-pressed", state.muted ? "false" : "true");
+    sndBtn.textContent = state.muted ? "🔇 الصوت" : "🔊 الصوت";
+  }
+  sndBtn.addEventListener("click", function(){
+    state.muted = !state.muted; paintSound(); save();
+    beep(660, 0.09, "sine", 0.05);
+  });
+
+  /* ---------- render ---------- */
+  var rowsEl = document.getElementById("rows");
+  var detailBody = document.getElementById("detailBody");
+  var scaleBody = document.getElementById("scaleBody");
+  var targetOut = document.getElementById("targetOut");
+
+  function esc(s){
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function renderRows(){
+    var html = "";
+    for (var i = 0; i < state.subjects.length; i++){
+      var s = state.subjects[i];
+      html += '<div class="dr-row" data-i="' + i + '">' +
+        '<input name="name" type="text" value="' + esc(s.name) + '" placeholder="اسم المادة" aria-label="اسم المادة ' + (i+1) + '">' +
+        '<input name="score" class="num" type="number" step="0.25" value="' + esc(s.score) + '" aria-label="درجة المادة ' + (i+1) + '">' +
+        '<input name="max" class="num" type="number" step="1" min="1" value="' + esc(s.max) + '" aria-label="الدرجة العظمى ' + (i+1) + '">' +
+        '<input name="weight" class="num" type="number" step="0.5" min="0" value="' + esc(s.weight) + '" aria-label="وزن المادة ' + (i+1) + '">' +
+        '<button class="del" type="button" data-del="' + i + '" title="امسح المادة" aria-label="امسح المادة ' + (i+1) + '">×</button>' +
+      '</div>';
+    }
+    if (!state.subjects.length) html = '<p class="note">مفيش مواد. اضغط «ضيف مادة» أو «حمّل مثال جاهز».</p>';
+    rowsEl.innerHTML = html;
+  }
+
+  function paint(){
+    var c = calc();
+
+    document.getElementById("stWeighted").innerHTML = fmt(c.weighted) + "<small>%</small>";
+    document.getElementById("stWeightedNote").textContent = c.counted ? (gradeFor(c.weighted, c.passMark) + " · مجموع الأوزان " + c.sumWeight) : "بالأوزان";
+    document.getElementById("stAvg").innerHTML = fmt(c.avg) + "<small>%</small>";
+    document.getElementById("stTotal").innerHTML = fmt(c.totalScore) + "<small>/" + fmt(c.totalMax) + "</small>";
+    document.getElementById("stTotalPct").textContent = fmt(c.totalPct) + "% من الإجمالي";
+    document.getElementById("stPass").innerHTML = c.passed + "<small>/" + c.counted + "</small>";
+    document.getElementById("stFailNote").textContent = c.counted
+      ? (c.failed ? (c.failed + " مادة تحت " + c.passMark + "%") : "كل المواد فوق درجة النجاح")
+      : "مفيش مواد لسه";
+
+    var dh = "";
+    for (var i = 0; i < c.rows.length; i++){
+      var r = c.rows[i];
+      var cls = r.pass === null ? "mid" : (r.pass ? "ok" : "bad");
+      var txt = r.pass === null ? "متجاهلة" : (r.pass ? "ناجح" : "راسب");
+      dh += "<tr><td>" + (esc(r.name) || "بدون اسم") + "</td>" +
+        '<td class="n">' + fmt(r.score) + " / " + fmt(r.max) + "</td>" +
+        '<td class="n">' + fmt(r.pct) + "%</td>" +
+        '<td class="n">' + fmt(r.weight) + "</td>" +
+        '<td><span class="badge ' + cls + '">' + txt + "</span></td>" +
+        '<td class="n">' + fmt(r.contribution) + "%</td></tr>";
+    }
+    if (!c.rows.length) dh = '<tr><td colspan="6" style="color:var(--muted)">لسه مفيش صفوف.</td></tr>';
+    detailBody.innerHTML = dh;
+
+    var bands = [
+      ["ممتاز", 90, 100], ["جيد جدًا", 80, 90], ["جيد", 65, 80],
+      ["مقبول", c.passMark, 65], ["ضعيف", 0, c.passMark]
+    ];
+    var g = gradeFor(c.weighted, c.passMark);
+    var sh = "";
+    for (var b = 0; b < bands.length; b++){
+      var active = (c.counted > 0 && g === bands[b][0]);
+      sh += "<tr" + (active ? ' style="background:#f0fdf8"' : "") + "><td><b>" + bands[b][0] + "</b></td>" +
+        '<td class="n">' + fmt(bands[b][1]) + "</td><td class=\"n\">" + fmt(bands[b][2]) + "</td>" +
+        "<td>" + (active ? '<span class="badge ok">متوسطك هنا</span>' : "") + "</td></tr>";
+    }
+    scaleBody.innerHTML = sh;
+
+    paintTarget();
+  }
+
+  function paintTarget(){
+    var t = num(document.getElementById("targetVal").value, 85);
+    var w = num(document.getElementById("remWeight").value, 1);
+    var mx = num(document.getElementById("remMax").value, 100);
+    state.target = t; state.remWeight = w; state.remMax = mx;
+    var n = needed(t, w, mx);
+    targetOut.className = "out";
+    if (!n.ok){
+      targetOut.textContent = "وزن المادة لازم يكون أكبر من صفر.";
+      targetOut.className = "out bad";
+      return;
+    }
+    var c = calc();
+    if (!c.counted){
+      targetOut.innerHTML = "لسه مفيش مواد محسوبة، فالمطلوب في المادة الجاية هو الهدف نفسه: <b>" + fmt(t) + "%</b> يعني <b>" + fmt(t / 100 * mx) + "</b> من " + fmt(mx) + ".";
+      return;
+    }
+    if (n.impossible){
+      targetOut.className = "out bad";
+      targetOut.innerHTML = "محتاج <b>" + fmt(n.value) + "%</b> في المادة الجاية، وده أعلى من 100%، يعني الهدف مش ممكن بالمادة دي لوحدها. قلّل الهدف أو زوّد وزن المادة الجاية.";
+    } else if (n.free){
+      targetOut.className = "out warn";
+      targetOut.innerHTML = "انت بالفعل فوق الهدف: حتى لو جبت <b>0%</b> في المادة الجاية، المعدل هيفضل <b>" + fmt((c.sumPctW) / (c.sumWeight + w)) + "%</b>.";
+    } else {
+      targetOut.innerHTML = "محتاج <b>" + fmt(n.value) + "%</b> في المادة الجاية (يعني <b>" + fmt(n.score) + "</b> من " + fmt(mx) + ") عشان المعدل المرجّح يوصل <b>" + fmt(t) + "%</b>.";
+    }
+  }
+
+  /* ---------- persistence ---------- */
+  function save(){
+    try{
+      localStorage.setItem(KEY, JSON.stringify({
+        subjects: state.subjects, passMark: state.passMark,
+        target: state.target, remWeight: state.remWeight, remMax: state.remMax, muted: state.muted
+      }));
+    }catch(e){}
+  }
+  function load(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return;
+      var d = JSON.parse(raw);
+      if (d && Array.isArray(d.subjects)){
+        state.subjects = d.subjects.map(function(s){
+          return { name: String(s.name == null ? "" : s.name), score: num(s.score, 0), max: num(s.max, 100), weight: num(s.weight, 1) };
+        });
+      }
+      if (d && d.passMark != null) state.passMark = num(d.passMark, 50);
+      if (d && d.target != null) state.target = num(d.target, 85);
+      if (d && d.remWeight != null) state.remWeight = num(d.remWeight, 1);
+      if (d && d.remMax != null) state.remMax = num(d.remMax, 100);
+      if (d && typeof d.muted === "boolean") state.muted = d.muted;
+    }catch(e){}
+  }
+
+  /* ---------- events ---------- */
+  function syncInputs(){
+    document.getElementById("passMark").value = state.passMark;
+    document.getElementById("targetVal").value = state.target;
+    document.getElementById("remWeight").value = state.remWeight;
+    document.getElementById("remMax").value = state.remMax;
+  }
+
+  function addSubject(s){
+    state.subjects.push(s || { name: "", score: 0, max: 100, weight: 1 });
+    renderRows(); paint(); save();
+    beep(520, 0.08, "triangle", 0.05);
+  }
+
+  document.getElementById("addBtn").addEventListener("click", function(){ addSubject(); });
+
+  rowsEl.addEventListener("input", function(e){
+    var inp = e.target;
+    if (!inp || !inp.name) return;
+    var row = inp.closest(".dr-row");
+    if (!row) return;
+    var i = parseInt(row.getAttribute("data-i"), 10);
+    if (!(i >= 0) || !state.subjects[i]) return;
+    if (inp.name === "name") state.subjects[i].name = inp.value;
+    else state.subjects[i][inp.name] = inp.value;
+    paint(); save();
+  });
+
+  rowsEl.addEventListener("click", function(e){
+    var btn = e.target.closest("[data-del]");
+    if (!btn) return;
+    var i = parseInt(btn.getAttribute("data-del"), 10);
+    if (!(i >= 0)) return;
+    state.subjects.splice(i, 1);
+    renderRows(); paint(); save();
+    beep(300, 0.1, "square", 0.04);
+  });
+
+  document.getElementById("passMark").addEventListener("input", function(e){
+    state.passMark = Math.max(0, Math.min(100, num(e.target.value, 50)));
+    paint(); save();
+  });
+  ["targetVal", "remWeight", "remMax"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", function(){ paintTarget(); save(); });
+  });
+
+  document.getElementById("clearBtn").addEventListener("click", function(){
+    state.subjects = [];
+    renderRows(); paint(); save();
+    beep(240, 0.12, "sawtooth", 0.035);
+  });
+
+  document.getElementById("demoBtn").addEventListener("click", function(){
+    state.subjects = [
+      { name: "رياضيات", score: 92, max: 100, weight: 3 },
+      { name: "لغة عربية", score: 84, max: 100, weight: 2 },
+      { name: "لغة إنجليزية", score: 88, max: 100, weight: 2 },
+      { name: "علوم", score: 76, max: 100, weight: 2 },
+      { name: "دراسات", score: 45, max: 50, weight: 1 }
+    ];
+    state.passMark = 50;
+    renderRows(); syncInputs(); paint(); save();
+    beep(720, 0.1, "sine", 0.05);
+    document.getElementById("calc").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  var copyNote = document.getElementById("copyNote");
+  function copyResult(){
+    var c = calc();
+    var lines = ["درجات · Eng Amer Karim · AK125", ""];
+    for (var i = 0; i < c.rows.length; i++){
+      var r = c.rows[i];
+      lines.push(r.name + ": " + fmt(r.score) + "/" + fmt(r.max) + " = " + fmt(r.pct) + "% (وزن " + fmt(r.weight) + ")");
+    }
+    lines.push("");
+    lines.push("المتوسط العادي: " + fmt(c.avg) + "%");
+    lines.push("المتوسط المرجّح: " + fmt(c.weighted) + "% (" + gradeFor(c.weighted, c.passMark) + ")");
+    lines.push("مجموع الدرجات: " + fmt(c.totalScore) + "/" + fmt(c.totalMax) + " = " + fmt(c.totalPct) + "%");
+    lines.push("ناجح " + c.passed + " من " + c.counted + " (درجة النجاح " + fmt(c.passMark) + "%)");
+    var text = lines.join("\n");
+    function done(ok){ copyNote.textContent = ok ? "اتنسخ ✓" : "مش قادر أنسخ من المتصفح"; setTimeout(function(){ copyNote.textContent = ""; }, 2600); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(false); });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try{ ok = document.execCommand("copy"); }catch(e){}
+      document.body.removeChild(ta); done(ok);
+    }
+    beep(880, 0.09, "sine", 0.05);
+  }
+  document.getElementById("copyBtn").addEventListener("click", copyResult);
+
+  document.addEventListener("keydown", function(e){
+    var tag = (e.target && e.target.tagName || "").toLowerCase();
+    if (tag === "input" || tag === "textarea"){
+      if (e.key === "Enter"){ e.preventDefault(); addSubject(); }
+      return;
+    }
+    if (e.key === "k" || e.key === "K"){ e.preventDefault(); copyResult(); }
+    if (e.key === "m" || e.key === "M"){ e.preventDefault(); sndBtn.click(); }
+  });
+
+  /* ---------- boot ---------- */
+  load();
+  renderRows();
+  syncInputs();
+  paintSound();
+  paint();
+
+  window.__daragat = {
+    state: state,
+    calc: function(s, p){ return calc(s, p); },
+    needed: function(t, w, m){ return needed(t, w, m); },
+    pct: pct,
+    gradeFor: gradeFor,
+    setSubjects: function(list){ state.subjects = list; renderRows(); paint(); save(); return calc(); },
+    setPassMark: function(v){ state.passMark = num(v, 50); document.getElementById("passMark").value = state.passMark; paint(); save(); return calc(); },
+    render: function(){ renderRows(); paint(); return calc(); },
+    version: "1.0"
+  };
+})();
+</script>
+</body>
+</html>
